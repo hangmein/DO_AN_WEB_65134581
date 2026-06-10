@@ -33,19 +33,65 @@ nav.scrolled{padding:14px 60px}
 .nav-links a::after{content:'';position:absolute;bottom:-6px;left:50%;width:0;height:1px;background:var(--gold);transition:all .4s}
 .nav-links a:hover::after{left:0;width:100%}
 .nav-right{display:flex;gap:10px;align-items:center}
-.nav-icon{width:34px;height:34px;border:1px solid var(--border);border-radius:2px;display:grid;place-items:center;color:var(--ink2);cursor:pointer;transition:all .3s;font-size:14px;background:transparent}
-.nav-icon:hover{border-color:var(--gold);color:var(--gold)}
-.nav-search-wrap{position:relative}
-.nav-search{display:none;position:absolute;right:0;top:46px;width:280px;background:var(--bg1);border:1px solid var(--border2);z-index:200}
-.nav-search.open{display:block}
-.nav-search input{width:100%;padding:13px 16px;background:transparent;border:none;color:var(--ink);font-family:'Inter',sans-serif;font-size:14px;outline:none}
-.nav-search input::placeholder{color:var(--ink3)}
-.search-results{max-height:320px;overflow-y:auto}
+
+/* THANH TÌM KIẾM ĐÃ CẢI TIẾN */
+.nav-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--bg1);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    margin-right: 15px; /* Khoảng cách với nút đăng nhập */
+}
+.nav-search {
+    display: block; 
+    width: 280px;
+    position: relative;
+}
+.nav-search input {
+    width: 100%;
+    padding: 10px 16px 10px 40px; /* Chừa khoảng trống bên trái cho icon */
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+.nav-search input::placeholder {
+    color: var(--ink3);
+}
+.nav-search::before {
+    content: '⚲';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--ink2);
+    pointer-events: none; /* Không thể click đè lên chữ */
+}
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: -1px;
+    width: calc(100% + 2px);
+    background: var(--bg1);
+    border: 1px solid var(--border2);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 200;
+}
 .search-item{padding:12px 16px;cursor:pointer;border-top:1px solid var(--border);transition:background .2s;display:flex;gap:12px;align-items:center}
 .search-item:hover{background:var(--gold3)}
 .search-item-title{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ink);font-weight:500}
 .search-item-sub{font-size:12px;color:var(--ink2)}
-.btn-user{padding:9px 20px;background:transparent;border:1px solid var(--border);color:var(--ink2);font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;transition:all .3s;text-decoration:none}
+
+/* CÁC NÚT USER */
+.btn-user{padding:9px 20px;background:transparent;border:1px solid var(--border);color:var(--ink2);font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;cursor:pointer;transition:all .3s;text-decoration:none;border-radius:4px;}
 .btn-user:hover{border-color:var(--gold);color:var(--gold)}
 .btn-login{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
 .btn-login:hover{background:var(--gold2);color:var(--bg)}
@@ -77,7 +123,7 @@ nav.scrolled{padding:14px 60px}
 .meta{display:flex;gap:22px;margin-bottom:22px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--ink3);flex-wrap:wrap}
 .meta span::before{content:'◆';color:var(--gold);margin-right:7px;font-size:7px}
 .desc{font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.7;color:var(--ink2);margin-bottom:32px;max-width:420px}
-.btn-primary{display:inline-block;padding:14px 42px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;cursor:pointer;transition:all .4s;text-decoration:none;position:relative;overflow:hidden}
+.btn-primary{display:inline-block;padding:14px 42px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;cursor:pointer;transition:all .4s;text-decoration:none;position:relative;overflow:hidden;border-radius:4px;}
 .btn-primary::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateY(100%);transition:transform .4s;z-index:-1}
 .btn-primary:hover{color:var(--bg)}
 .btn-primary:hover::before{transform:translateY(0)}
@@ -104,7 +150,7 @@ nav.scrolled{padding:14px 60px}
 .thumb.active::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid transparent;border-top-color:var(--gold2);border-right-color:var(--gold2);animation:spin 10s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .slide-controls{position:relative;z-index:2;margin-top:26px;display:flex;justify-content:center;align-items:center;gap:26px}
-.ctrl-btn{width:40px;height:40px;border:1px solid var(--border);background:transparent;color:var(--ink2);cursor:pointer;transition:all .3s;font-size:13px}
+.ctrl-btn{width:40px;height:40px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--ink2);cursor:pointer;transition:all .3s;font-size:13px}
 .ctrl-btn:hover{border-color:var(--gold);color:var(--gold)}
 .slide-counter{font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;color:var(--ink2)}
 .slide-counter strong{color:var(--gold2);font-size:15px}
@@ -120,7 +166,7 @@ nav.scrolled{padding:14px 60px}
 .orn-diamond{color:var(--gold);font-size:11px}
 .section-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--ink2);letter-spacing:2px}
 .genre-tabs{max-width:1260px;margin:0 auto 44px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.genre-tab{padding:11px 24px;background:transparent;border:1px solid var(--border);color:var(--ink2);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.genre-tab{padding:11px 24px;background:transparent;border:1px solid var(--border);border-radius:4px;color:var(--ink2);font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s}
 .genre-tab .icon{margin-right:7px;color:var(--gold)}
 .genre-tab:hover{border-color:var(--border2);color:var(--ink)}
 .genre-tab.active{border-color:var(--gold);color:var(--gold2);background:var(--gold3)}
@@ -133,7 +179,7 @@ nav.scrolled{padding:14px 60px}
 .panel-count{font-family:'Cinzel',serif;font-size:10px;color:var(--ink2);letter-spacing:3px;text-align:right;white-space:nowrap}
 .panel-count strong{display:block;font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold);font-weight:600;margin-bottom:3px}
 .book-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
-.book-card{background:linear-gradient(180deg,var(--bg1),var(--bg2));border:1px solid var(--border);border-radius:2px;overflow:hidden;cursor:pointer;transition:all .4s}
+.book-card{background:linear-gradient(180deg,var(--bg1),var(--bg2));border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:all .4s}
 .book-card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 28px rgba(201,169,110,.1)}
 .bcover{height:220px;position:relative;display:grid;place-items:center;overflow:hidden}
 .cov-horror{background:linear-gradient(135deg,#2a0c0c,#160404)}
@@ -156,20 +202,20 @@ nav.scrolled{padding:14px 60px}
 .bs.a{color:var(--green)}.bs.b{color:var(--red)}
 .br{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold)}
 .view-more{text-align:center;margin-top:44px}
-.btn-outline{display:inline-block;padding:13px 38px;background:transparent;border:1px solid var(--ink2);color:var(--ink);font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:all .3s;text-decoration:none}
+.btn-outline{display:inline-block;padding:13px 38px;background:transparent;border:1px solid var(--ink2);border-radius:4px;color:var(--ink);font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:all .3s;text-decoration:none}
 .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
 .loading-grid{display:flex;justify-content:center;align-items:center;height:200px;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--ink2);font-size:16px}
 
 /* ── MODAL CHI TIẾT SÁCH ── */
 .modal-back{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;align-items:flex-start;justify-content:center;padding:60px 20px;overflow-y:auto}
 .modal-back.open{display:flex}
-.book-modal{background:var(--bg1);border:1px solid var(--border2);width:700px;max-width:94vw;animation:fadeUp .3s ease-out}
+.book-modal{background:var(--bg1);border:1px solid var(--border2);border-radius:4px;width:700px;max-width:94vw;animation:fadeUp .3s ease-out}
 .bm-header{padding:28px 32px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start}
 .bm-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;color:var(--ink);line-height:1.2;max-width:500px}
 .bm-close{background:transparent;border:none;color:var(--ink2);cursor:pointer;font-size:20px;padding:4px 8px;transition:color .3s;flex-shrink:0}
 .bm-close:hover{color:var(--red)}
 .bm-body{padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.bm-cover{height:280px;border-radius:2px;display:grid;place-items:center;position:relative}
+.bm-cover{height:280px;border-radius:4px;display:grid;place-items:center;position:relative}
 .bm-cover::before{content:'';position:absolute;inset:16px;border:1px solid rgba(201,169,110,.3)}
 .bm-cover-content{position:relative;z-index:1;text-align:center}
 .bm-cover-emblem{font-size:54px;color:var(--gold);margin-bottom:14px}
@@ -192,20 +238,19 @@ footer{padding:54px 60px 36px;background:#050403;border-top:1px solid var(--bord
 
 /* ── TOAST ── */
 #toast-wrap{position:fixed;bottom:24px;right:24px;z-index:9000;display:flex;flex-direction:column;gap:8px}
-.toast{padding:13px 20px;border-left:3px solid var(--gold);background:var(--bg1);font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.5);animation:slideIn .3s ease-out;min-width:240px}
+.toast{padding:13px 20px;border-left:3px solid var(--gold);background:var(--bg1);font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.5);animation:slideIn .3s ease-out;min-width:240px;border-radius:4px;}
 .toast.ok{border-left-color:var(--green);color:var(--green)}
 .toast.err{border-left-color:var(--red);color:var(--red)}
 @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 
 /* ── RESPONSIVE ── */
 @media(max-width:1100px){.book-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:1024px){nav{padding:16px 24px}.nav-links{display:none}.hero{padding:88px 24px 40px}.slide{grid-template-columns:1fr;gap:34px;text-align:center}.slide-thumbs{flex-direction:row}.desc{margin-left:auto;margin-right:auto}.meta{justify-content:center}.genres-section{padding:80px 24px}.panel-header{flex-direction:column;align-items:flex-start;gap:18px}}
-@media(max-width:700px){.book-grid{grid-template-columns:1fr 1fr}.genre-tab{padding:10px 18px;font-size:10px}.bm-body{grid-template-columns:1fr}}
+@media(max-width:1024px){nav{padding:16px 24px}.nav-links{display:none}.hero{padding:88px 24px 40px}.slide{grid-template-columns:1fr;gap:34px;text-align:center}.slide-thumbs{flex-direction:row}.desc{margin-left:auto;margin-right:auto}.meta{justify-content:center}.genres-section{padding:80px 24px}.panel-header{flex-direction:column;align-items:flex-start;gap:18px}.nav-search {width: 200px;}}
+@media(max-width:700px){.book-grid{grid-template-columns:1fr 1fr}.genre-tab{padding:10px 18px;font-size:10px}.bm-body{grid-template-columns:1fr}.nav-search-wrap{display:none; /* Ẩn tìm kiếm trên mobile hoặc thiết kế lại riêng */}}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav id="nav">
   <a class="logo" href="/">BIBLIOTHECA</a>
   <ul class="nav-links">
@@ -214,20 +259,16 @@ footer{padding:54px 60px 36px;background:#050403;border-top:1px solid var(--bord
     <li><a href="#contact">Liên hệ</a></li>
   </ul>
   <div class="nav-right">
-    <!-- Tìm kiếm -->
     <div class="nav-search-wrap">
-      <button class="nav-icon" onclick="toggleSearch()" title="Tìm kiếm">⚲</button>
       <div class="nav-search" id="nav-search">
         <input type="text" id="search-input" placeholder="Tìm tên sách, tác giả..." oninput="doSearch(this.value)">
         <div class="search-results" id="search-results"></div>
       </div>
     </div>
-    <!-- Tài khoản -->
     <div id="nav-auth"></div>
   </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="dust" id="dust"></div>
@@ -246,7 +287,6 @@ footer{padding:54px 60px 36px;background:#050403;border-top:1px solid var(--bord
   </div>
 </section>
 
-<!-- GENRES -->
 <section class="genres-section" id="genres">
   <div class="section-header">
     <h2 class="section-title">THƯ VIỆN THỂ LOẠI</h2>
@@ -260,7 +300,6 @@ footer{padding:54px 60px 36px;background:#050403;border-top:1px solid var(--bord
   <div class="view-more"><a href="#" class="btn-outline" onclick="event.preventDefault()">Xem toàn bộ kho sách</a></div>
 </section>
 
-<!-- FOOTER -->
 <footer id="contact">
   <div class="footer-orn">✦ ◆ ✦</div>
   <p class="footer-text">BIBLIOTHECA — Thư viện của tri thức và những điều kỳ diệu</p>
@@ -269,15 +308,13 @@ footer{padding:54px 60px 36px;background:#050403;border-top:1px solid var(--bord
     <a href="/login.html">Đăng nhập</a>
     <a href="/profile.html">Trang cá nhân</a>
   </div>
-  <p class="footer-text" style="margin-top:10px;font-size:12px">© MMXXVI · Anno Domini</p>
+  <p class="footer-text" style="margin-top:10px;font-size:12px">© IIKV · hangmein</p>
 </footer>
 
-<!-- MODAL CHI TIẾT SÁCH -->
 <div class="modal-back" id="book-modal" onclick="closeBookModal(event)">
   <div class="book-modal" id="book-modal-inner"></div>
 </div>
 
-<!-- TOAST -->
 <div id="toast-wrap"></div>
 
 <script src="/js/api.js"></script>
@@ -285,8 +322,8 @@ footer{padding:54px 60px 36px;background:#050403;border-top:1px solid var(--bord
 const COVERS = ['cov-classic','cov-horror','cov-drama','cov-academic','cov-fantasy','cov-mystery'];
 const EMBLEMS = ['✦','⚜','❦','⚛','✧','◆'];
 const GENRE_META = {
-  'Kinh dị':   {icon:'✦', cls:'cov-horror',   desc:'Từ kinh dị vũ trụ của Lovecraft đến nỗi sợ tâm lý hiện đại.'},
-  'Kịch tính': {icon:'⚜', cls:'cov-drama',    desc:'Bi kịch, xung đột nội tâm — nơi mỗi trang là một cuộc giằng xé.'},
+  'Kinh dị':   {icon:'✦', cls:'cov-horror',  desc:'Từ kinh dị vũ trụ của Lovecraft đến nỗi sợ tâm lý hiện đại.'},
+  'Kịch tính': {icon:'⚜', cls:'cov-drama',   desc:'Bi kịch, xung đột nội tâm — nơi mỗi trang là một cuộc giằng xé.'},
   'Học thuật': {icon:'⚛', cls:'cov-academic', desc:'Triết học, khoa học, kinh tế — dành cho độc giả muốn đào sâu.'},
   'Kỳ ảo':     {icon:'❦', cls:'cov-fantasy',  desc:'Rồng, phép thuật và những anh hùng vô danh trong thế giới giả tưởng.'},
   'Cổ điển':   {icon:'◆', cls:'cov-classic',  desc:'Di sản văn học nhân loại, vượt qua thử thách của thời gian.'},
@@ -326,15 +363,14 @@ function toast(msg, type='') {
   setTimeout(()=>el.remove(), 3200);
 }
 
-// ── Search ──
+// ── Search (Đã xóa hàm ẩn/hiện, chỉ giữ logic tìm kiếm) ──
 let searchTimer;
-function toggleSearch() {
-  const s = document.getElementById('nav-search');
-  s.classList.toggle('open');
-  if (s.classList.contains('open')) setTimeout(()=>document.getElementById('search-input').focus(),50);
-}
-document.addEventListener('click', e=>{
-  if (!e.target.closest('.nav-search-wrap')) document.getElementById('nav-search').classList.remove('open');
+
+// Đóng kết quả tìm kiếm khi bấm ra ngoài
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-search-wrap')) {
+    document.getElementById('search-results').innerHTML = '';
+  }
 });
 
 function doSearch(val) {
@@ -351,7 +387,7 @@ function doSearch(val) {
               <div class="search-item-sub">${b.tac_gia} · ${b.ten_the_loai} · ${b.so_luong_ton>0?'<span style="color:var(--green)">CÒN</span>':'<span style="color:var(--red)">HẾT</span>'}</div>
             </div>
           </div>`).join('')
-        : '<div style="padding:16px;text-align:center;font-family:Cormorant Garamond,serif;font-style:italic;color:var(--ink2)">Không tìm thấy</div>';
+        : '<div style="padding:16px;text-align:center;font-family:Cormorant Garamond,serif;font-style:italic;color:var(--ink2)">Không tìm thấy tác phẩm</div>';
     } catch(e){}
   }, 300);
 }
@@ -421,7 +457,6 @@ function goTo(idx) {
 function startSlide(){ siv=setInterval(()=>goTo((ci+1)%slides.length),10000); }
 
 // ── Genres ──
-// ── Genres ──
 async function loadGenres() {
   try {
     const [genres, allBooks] = await Promise.all([
@@ -490,7 +525,6 @@ function switchGenre(name, btn) {
   btn.classList.add('active');
   document.querySelector(`.genre-panel[data-genre="${name}"]`)?.classList.add('active');
 }
-
 
 // ── Modal chi tiết sách ──
 function openBookModal(id) {
