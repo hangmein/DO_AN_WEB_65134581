@@ -157,7 +157,7 @@ nav.scrolled{padding:14px 60px}
 
 /* ── GENRES ── */
 .genres-section{padding:100px 60px;background:linear-gradient(180deg,#000,#0d0a07 50%,#0a0806);position:relative;overflow:hidden}
-.genres-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(92,31,31,.08),transparent 40%),radial-gradient(circle at 80% 70%,rgba(201,169,110,.06),transparent 40%)}
+.genres-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(92,31,31,.08),transparent 40%),radial-gradient(circle at 80% 70%,rgba(201,169,110,.06),transparent 40%);pointer-events:none}
 .section-header{text-align:center;margin-bottom:60px;position:relative}
 .section-title{font-family:'Cinzel',serif;font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:clamp(5px,1.2vw,14px);color:var(--ink);margin-bottom:14px}
 .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0}
@@ -456,7 +456,27 @@ function goTo(idx) {
 }
 function startSlide(){ siv=setInterval(()=>goTo((ci+1)%slides.length),10000); }
 
-// ── Genres ──
+// 1. Thay thế hàm switchGenre cũ bằng hàm này
+function switchGenre(btn) {
+  // Lấy tên thể loại từ thuộc tính data ẩn thay vì truyền trực tiếp
+  const name = btn.getAttribute('data-genre');
+  
+  // Tắt toàn bộ các tab và panel đang mở
+  document.querySelectorAll('.genre-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.genre-panel').forEach(p => p.classList.remove('active'));
+  
+  // Bật tab vừa click
+  btn.classList.add('active');
+  
+  // Dùng vòng lặp tìm panel tương ứng (Cách này an toàn tuyệt đối, không bị lỗi ký tự)
+  document.querySelectorAll('.genre-panel').forEach(p => {
+    if (p.getAttribute('data-genre') === name) {
+      p.classList.add('active');
+    }
+  });
+}
+
+// 2. Thay thế toàn bộ hàm loadGenres cũ
 async function loadGenres() {
   try {
     const [genres, allBooks] = await Promise.all([
@@ -464,21 +484,20 @@ async function loadGenres() {
       api.get('/books?limit=200'),
     ]);
 
-    // Tab buttons
+    // Render Tab buttons (Đã bọc chống lỗi ký tự ngoặc kép)
     document.getElementById('genre-tabs').innerHTML = genres.map((g,i)=>{
       const meta = GENRE_META[g.ten_the_loai] || {icon:'◆'};
-      return `<button class="genre-tab ${i===0?'active':''}" onclick="switchGenre('${g.ten_the_loai}',this)">
+      return `<button class="genre-tab ${i===0?'active':''}" data-genre="${g.ten_the_loai.replace(/"/g, '&quot;')}" onclick="switchGenre(this)">
         <span class="icon">${meta.icon}</span>${g.ten_the_loai}
       </button>`;
     }).join('');
 
-    // Panels
+    // Render Panels
     document.getElementById('genre-panels').innerHTML = genres.map((g,i)=>{
       const meta = GENRE_META[g.ten_the_loai] || {icon:'◆', cls:'cov-default', desc:''};
       const gBooks = allBooks.filter(b=>b.ten_the_loai===g.ten_the_loai).slice(0,5);
       
       const cards = gBooks.length ? gBooks.map(b=>{
-        // LOGIC KIỂM TRA ẢNH BÌA
         const htmlBiaSach = b.anh_bia
           ? `<img src="${b.anh_bia}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2;">`
           : `<div class="bcc">
@@ -503,13 +522,14 @@ async function loadGenres() {
       }).join('')
       : '<div class="loading-grid">Chưa có sách thể loại này</div>';
 
-      return `<div class="genre-panel ${i===0?'active':''}" data-genre="${g.ten_the_loai}">
+      // Render bọc panel tương ứng
+      return `<div class="genre-panel ${i===0?'active':''}" data-genre="${g.ten_the_loai.replace(/"/g, '&quot;')}">
         <div class="panel-header">
           <div class="panel-info">
             <h3>${g.ten_the_loai}</h3>
             <p>${meta.desc||g.mo_ta||''}</p>
           </div>
-          <div class="panel-count"><strong>${allBooks.filter(b=>b.ten_the_loai===g.ten_the_loai).length}</strong>ĐẦU SÁCH</div>
+          <div class="panel-count"><strong>${allBooks.filter(b=>b.ten_the_loai===g.ten_the_loai).length}</strong> ĐẦU SÁCH</div>
         </div>
         <div class="book-grid">${cards}</div>
       </div>`;
@@ -518,14 +538,6 @@ async function loadGenres() {
     document.getElementById('genre-tabs').innerHTML = '<div class="loading-grid">Không thể kết nối server</div>';
   }
 }
-
-function switchGenre(name, btn) {
-  document.querySelectorAll('.genre-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.genre-panel').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelector(`.genre-panel[data-genre="${name}"]`)?.classList.add('active');
-}
-
 // ── Modal chi tiết sách ──
 function openBookModal(id) {
   window.location.href = `/book-detail.html?id=${id}`;
